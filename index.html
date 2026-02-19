@@ -3,367 +3,387 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LMM Image Review — All Products (V2)</title>
+    <title>LMM Image Review — V3 Gemini (Final)</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background: #fafafa;
-            color: #333;
-            padding: 40px 20px;
+            padding: 20px;
             line-height: 1.6;
         }
-        .container { max-width: 1400px; margin: 0 auto; }
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
         h1 { 
-            font-size: 32px; 
-            margin-bottom: 10px; 
-            color: #222;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
         }
-        .version-badge {
-            display: inline-block;
-            background: #28a745;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 4px;
+        .meta {
+            color: #7f8c8d;
             font-size: 14px;
-            font-weight: 600;
-            margin-left: 10px;
+            margin-bottom: 20px;
         }
-        .intro {
-            background: #d4edda;
-            border-left: 4px solid #28a745;
-            padding: 20px;
-            margin-bottom: 40px;
-            border-radius: 4px;
-        }
-        .intro strong { color: #155724; }
-        h2 { 
-            font-size: 28px; 
-            margin: 60px 0 20px 0;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #C4956A;
-            color: #3D2B1F;
-        }
-        h3 { 
-            font-size: 20px; 
-            margin: 30px 0 15px 0;
-            color: #666;
-        }
-        .warning {
-            background: #f8d7da;
-            border-left: 4px solid #dc3545;
+        .status {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
             padding: 15px;
             margin: 20px 0;
             border-radius: 4px;
         }
-        .warning strong { color: #721c24; }
-        .grid {
+        .status-title {
+            font-weight: 600;
+            color: #2e7d32;
+            margin-bottom: 8px;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .summary-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        .summary-card strong {
+            display: block;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .product-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .product-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .product-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .status-new { background: #e3f2fd; color: #1976d2; }
+        .status-approved { background: #e8f5e9; color: #2e7d32; }
+        .page-type {
+            font-size: 18px;
+            color: #34495e;
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+        }
+        .image-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
+            gap: 25px;
+            margin: 20px 0;
         }
         .image-card {
-            background: white;
-            border: 1px solid #e0e0e0;
+            background: #f8f9fa;
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
         }
         .image-card img {
             width: 100%;
             height: auto;
             display: block;
-            border-bottom: 1px solid #e0e0e0;
+            background: white;
         }
         .image-info {
-            padding: 15px;
+            padding: 12px;
+            background: white;
         }
-        .image-info .filename {
+        .image-name {
             font-weight: 600;
-            font-size: 14px;
-            color: #333;
-            margin-bottom: 5px;
+            color: #2c3e50;
+            font-size: 13px;
+            margin-bottom: 4px;
         }
-        .image-info .slot {
+        .image-slot {
             font-size: 12px;
-            color: #666;
-            background: #f5f5f5;
-            padding: 4px 8px;
-            border-radius: 3px;
-            display: inline-block;
-            margin-top: 5px;
+            color: #7f8c8d;
         }
-        .stats {
-            background: #e8f4f8;
+        .next-steps {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
             padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 40px;
-        }
-        .stats h3 {
-            margin-top: 0;
-            color: #0c5460;
-        }
-        .stats ul {
-            list-style: none;
-            padding-left: 0;
-        }
-        .stats li {
-            padding: 5px 0;
-        }
-        .stats li::before {
-            content: "✓ ";
-            color: #28a745;
-            font-weight: bold;
-            margin-right: 5px;
-        }
-        .improvement {
-            background: #d1ecf1;
-            border-left: 4px solid #17a2b8;
-            padding: 15px;
-            margin: 20px 0;
+            margin: 30px 0;
             border-radius: 4px;
         }
-        .improvement strong { color: #0c5460; }
+        .next-steps h3 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+        .next-steps ol {
+            margin-left: 20px;
+        }
+        .next-steps li {
+            margin: 8px 0;
+            color: #5d4037;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Little Miss Mineral — Image Review <span class="version-badge">V2 REGENERATED</span></h1>
-        <p style="color: #666; margin-bottom: 30px;">Updated: February 19, 2026 — 1:30 PM PST</p>
+    <div class="header">
+        <h1>Little Miss Mineral — Image Review V3 (Gemini)</h1>
+        <div class="meta">Updated: February 19, 2026 — 3:12 PM PST</div>
         
-        <div class="intro">
-            <strong>✅ V2 Updates:</strong> Glow Reset Mask and Lift Reset Cream have been regenerated with strict supplier reference consistency. All product shots now use the exact same mask/jar across every image. Centella Restore Cream approved as-is (no changes).
+        <div class="status">
+            <div class="status-title">✅ V3 Updates: Gemini API Migration Complete</div>
+            <p><strong>GRM:</strong> All 5 images regenerated via Gemini with supplier reference (not FAL.ai)</p>
+            <p><strong>LRC:</strong> All 6 images regenerated via Gemini with "Lift Reset Cream" branding on labels (Rule 35 fix) + ad overlay now includes product jar (Rule 36 fix)</p>
+            <p><strong>CRC:</strong> Approved as-is (no changes needed)</p>
         </div>
 
-        <div class="stats">
-            <h3>Generation Summary (V2)</h3>
-            <ul>
-                <li>Glow Reset Mask: 7 images <strong>(REGENERATED - mask consistency fix)</strong></li>
-                <li>Centella Restore Cream: 9 images <strong>(APPROVED - no changes)</strong></li>
-                <li>Lift Reset Cream: 7 images <strong>(REGENERATED - jar consistency fix)</strong></li>
-                <li><strong>Total: 23 images ready for review</strong></li>
-            </ul>
+        <div class="summary">
+            <div class="summary-card">
+                <strong>Glow Reset Mask</strong>
+                5 images (V3 Gemini)<br>
+                Model: gemini-2.5-flash-image
+            </div>
+            <div class="summary-card">
+                <strong>Centella Restore Cream</strong>
+                9 images (Approved)<br>
+                Status: No changes
+            </div>
+            <div class="summary-card">
+                <strong>Lift Reset Cream</strong>
+                6 images (V3 Gemini)<br>
+                Branding: ✅ Fixed
+            </div>
+            <div class="summary-card">
+                <strong>Total Images</strong>
+                20 ready for review<br>
+                11 regenerated via Gemini
+            </div>
         </div>
+    </div>
 
-        <!-- GLOW RESET MASK -->
-        <h2>Glow Reset Mask (LED Face Mask Device) — V2</h2>
-
-        <div class="improvement">
-            <strong>V2 Improvements:</strong> Supplier reference used for ALL product shots. Mask shape, LED panel layout, and material now IDENTICAL across all images. Character seed ensures same woman (44-48) in lifestyle shots.
-        </div>
+    <div class="product-section">
+        <h2 class="product-title">
+            Glow Reset Mask (LED Face Mask Device)
+            <span class="product-status status-new">V3 GEMINI</span>
+        </h2>
+        <p style="margin: 10px 0; color: #555;">
+            <strong>V3 Changes:</strong> All images regenerated using Gemini API with supplier reference as input. Every image uses the exact same mask design (Rule 34 - product consistency).
+        </p>
         
-        <h3>PDP Images</h3>
-        <div class="grid">
+        <div class="page-type">PDP Images</div>
+        <div class="image-grid">
             <div class="image-card">
                 <img src="images-grm/CDN_HERO_FRONT.png" alt="GRM Hero Front">
                 <div class="image-info">
-                    <div class="filename">CDN_HERO_FRONT.png</div>
-                    <div class="slot">Hero Section — Front View</div>
+                    <div class="image-name">CDN_HERO_FRONT.png</div>
+                    <div class="image-slot">Hero Section — Front View (1.0M)</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-grm/CDN_HERO_ANGLE.png" alt="GRM Hero Angle">
                 <div class="image-info">
-                    <div class="filename">CDN_HERO_ANGLE.png</div>
-                    <div class="slot">Hero Section — 45° Angle</div>
+                    <div class="image-name">CDN_HERO_ANGLE.png</div>
+                    <div class="image-slot">Hero Section — 45° Angle (1.5M)</div>
                 </div>
             </div>
             <div class="image-card">
-                <img src="images-grm/CDN_BUNDLE_3.png" alt="GRM Bundle">
+                <img src="images-grm/CDN_BUNDLE_3.png" alt="GRM Bundle 3">
                 <div class="image-info">
-                    <div class="filename">CDN_BUNDLE_3.png</div>
-                    <div class="slot">Bundle Display — 3-Pack</div>
+                    <div class="image-name">CDN_BUNDLE_3.png</div>
+                    <div class="image-slot">Bundle Display — 3-Pack (1.0M)</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-grm/CDN_LIFESTYLE_1.png" alt="GRM Lifestyle">
                 <div class="image-info">
-                    <div class="filename">CDN_LIFESTYLE_1.png</div>
-                    <div class="slot">Lifestyle — Woman on Couch</div>
+                    <div class="image-name">CDN_LIFESTYLE_1.png</div>
+                    <div class="image-slot">Lifestyle — Woman on Couch (1.6M)</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-grm/CDN_TEXTURE_1.png" alt="GRM Texture">
                 <div class="image-info">
-                    <div class="filename">CDN_TEXTURE_1.png</div>
-                    <div class="slot">Results — Glowing Skin</div>
+                    <div class="image-name">CDN_TEXTURE_1.png</div>
+                    <div class="image-slot">Results — Glowing Skin (1.5M)</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-grm/CDN_AD_OVERLAY.png" alt="GRM Ad Overlay">
                 <div class="image-info">
-                    <div class="filename">CDN_AD_OVERLAY.png</div>
-                    <div class="slot">Ad Creative — Text Overlay Space</div>
+                    <div class="image-name">CDN_AD_OVERLAY.png</div>
+                    <div class="image-slot">Ad Creative — Woman Holding Mask (1.1M)</div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <h3>Character Reference (Used for Consistency)</h3>
-        <div class="grid">
-            <div class="image-card">
-                <img src="images-grm/reference-character-seed.png" alt="GRM Character Seed">
-                <div class="image-info">
-                    <div class="filename">reference-character-seed.png</div>
-                    <div class="slot">Character Seed — Woman 44-48</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- CENTELLA RESTORE CREAM -->
-        <h2>Centella Restore Cream (Cream Jar) — APPROVED</h2>
+    <div class="product-section">
+        <h2 class="product-title">
+            Centella Restore Cream (Cream Jar)
+            <span class="product-status status-approved">APPROVED</span>
+        </h2>
+        <p style="margin: 10px 0; color: #555;">
+            <strong>Status:</strong> Original images approved. No regeneration needed. All 9 images use consistent jar design throughout. Saved as approved standards at ~/.openclaw/style-guide/approved/centella-restore-cream/
+        </p>
         
-        <div class="improvement">
-            <strong>Status:</strong> Original images approved. No regeneration needed. All 9 images use consistent jar design throughout.
-        </div>
-
-        <h3>PDP Images</h3>
-        <div class="grid">
+        <div class="page-type">PDP Images</div>
+        <div class="image-grid">
             <div class="image-card">
                 <img src="images-crc/pdp-hero-composite.png" alt="CRC Hero">
                 <div class="image-info">
-                    <div class="filename">pdp-hero-composite.png</div>
-                    <div class="slot">Hero Section — Woman Applying</div>
+                    <div class="image-name">pdp-hero-composite.png</div>
+                    <div class="image-slot">Hero Section — Woman Applying</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-crc/pdp-bundle-display.png" alt="CRC Bundle">
                 <div class="image-info">
-                    <div class="filename">pdp-bundle-display.png</div>
-                    <div class="slot">Bundle Display — 1, 2, 3 Jars</div>
+                    <div class="image-name">pdp-bundle-display.png</div>
+                    <div class="image-slot">Bundle Display — 1, 2, 3 Jars</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-crc/product-hero-woman-cream.png" alt="CRC Woman">
                 <div class="image-info">
-                    <div class="filename">product-hero-woman-cream.png</div>
-                    <div class="slot">Lifestyle — Woman with Jar</div>
+                    <div class="image-name">product-hero-woman-cream.png</div>
+                    <div class="image-slot">Lifestyle — Woman with Jar</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-crc/ugc-texture-closeup.png" alt="CRC Texture">
                 <div class="image-info">
-                    <div class="filename">ugc-texture-closeup.png</div>
-                    <div class="slot">UGC — Texture Close-up</div>
+                    <div class="image-name">ugc-texture-closeup.png</div>
+                    <div class="image-slot">UGC — Texture Close-up</div>
                 </div>
             </div>
         </div>
 
-        <h3>Advertorial Images</h3>
-        <div class="grid">
+        <div class="page-type">Advertorial Images</div>
+        <div class="image-grid">
             <div class="image-card">
-                <img src="images-crc/ad-skin-transformation.png" alt="CRC Before/After">
+                <img src="images-crc/ad-skin-transformation.png" alt="CRC Ad Transformation">
                 <div class="image-info">
-                    <div class="filename">ad-skin-transformation.png</div>
-                    <div class="slot">Advertorial — Before/After Skin</div>
+                    <div class="image-name">ad-skin-transformation.png</div>
+                    <div class="image-slot">Advertorial — Before/After Skin</div>
                 </div>
             </div>
             <div class="image-card">
-                <img src="images-crc/ad-product-lifestyle.png" alt="CRC Product Lifestyle">
+                <img src="images-crc/ad-product-lifestyle.png" alt="CRC Ad Product">
                 <div class="image-info">
-                    <div class="filename">ad-product-lifestyle.png</div>
-                    <div class="slot">Advertorial — Product on Marble</div>
+                    <div class="image-name">ad-product-lifestyle.png</div>
+                    <div class="image-slot">Advertorial — Product on Marble</div>
                 </div>
             </div>
             <div class="image-card">
-                <img src="images-crc/ad-ingredient-highlight.png" alt="CRC Ingredient">
+                <img src="images-crc/ad-ingredient-highlight.png" alt="CRC Ad Ingredient">
                 <div class="image-info">
-                    <div class="filename">ad-ingredient-highlight.png</div>
-                    <div class="slot">Advertorial — Centella Plant + Jar</div>
+                    <div class="image-name">ad-ingredient-highlight.png</div>
+                    <div class="image-slot">Advertorial — Centella Plant + Jar</div>
                 </div>
             </div>
         </div>
 
-        <h3>Ranking Images</h3>
-        <div class="grid">
+        <div class="page-type">Ranking Images</div>
+        <div class="image-grid">
             <div class="image-card">
-                <img src="images-crc/rank-product-lineup.png" alt="CRC Ranking Lineup">
+                <img src="images-crc/rank-product-lineup.png" alt="CRC Rank Lineup">
                 <div class="image-info">
-                    <div class="filename">rank-product-lineup.png</div>
-                    <div class="slot">Ranking — 4 Products Compared</div>
+                    <div class="image-name">rank-product-lineup.png</div>
+                    <div class="image-slot">Ranking — 4 Products Compared</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-crc/rank-crc-winner.png" alt="CRC Winner">
                 <div class="image-info">
-                    <div class="filename">rank-crc-winner.png</div>
-                    <div class="slot">Ranking — CRC Highlighted #1</div>
+                    <div class="image-name">rank-crc-winner.png</div>
+                    <div class="image-slot">Ranking — CRC Highlighted #1</div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- LIFT RESET CREAM -->
-        <h2>Lift Reset Cream (Cream Jar) — V2</h2>
-
-        <div class="improvement">
-            <strong>V2 Improvements:</strong> Supplier reference used for ALL product shots. Purple gradient jar now IDENTICAL across all images. Character seed ensures unique woman (44-48) different from GRM/CRC. One lifestyle image regenerated to fix jar color consistency.
-        </div>
+    <div class="product-section">
+        <h2 class="product-title">
+            Lift Reset Cream (Cream Jar)
+            <span class="product-status status-new">V3 GEMINI + BRANDING</span>
+        </h2>
+        <p style="margin: 10px 0; color: #555;">
+            <strong>V3 Changes:</strong> All jar images now have "Lift Reset Cream by Little Miss Mineral" branding on labels (Rule 35 fix - no more blank labels). Ad overlay now includes product jar (Rule 36 fix - not woman-only).
+        </p>
         
-        <h3>PDP Images</h3>
-        <div class="grid">
+        <div class="page-type">PDP Images</div>
+        <div class="image-grid">
             <div class="image-card">
                 <img src="images-lrc/CDN_HERO_FRONT.png" alt="LRC Hero Front">
                 <div class="image-info">
-                    <div class="filename">CDN_HERO_FRONT.png</div>
-                    <div class="slot">Hero Section — Front View</div>
+                    <div class="image-name">CDN_HERO_FRONT.png</div>
+                    <div class="image-slot">Hero Section — Front View (1.2M) ✅ BRANDED</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-lrc/CDN_HERO_ANGLE.png" alt="LRC Hero Angle">
                 <div class="image-info">
-                    <div class="filename">CDN_HERO_ANGLE.png</div>
-                    <div class="slot">Hero Section — 45° Angle</div>
+                    <div class="image-name">CDN_HERO_ANGLE.png</div>
+                    <div class="image-slot">Hero Section — 45° Angle (1.0M) ✅ BRANDED</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-lrc/CDN_BUNDLE_3.png" alt="LRC Bundle">
                 <div class="image-info">
-                    <div class="filename">CDN_BUNDLE_3.png</div>
-                    <div class="slot">Bundle Display — 3 Jars</div>
+                    <div class="image-name">CDN_BUNDLE_3.png</div>
+                    <div class="image-slot">Bundle Display — 3 Jars (1.1M) ✅ ALL BRANDED</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-lrc/CDN_LIFESTYLE_1.png" alt="LRC Lifestyle">
                 <div class="image-info">
-                    <div class="filename">CDN_LIFESTYLE_1.png</div>
-                    <div class="slot">Lifestyle — Woman Applying to Neck</div>
+                    <div class="image-name">CDN_LIFESTYLE_1.png</div>
+                    <div class="image-slot">Lifestyle — Woman Applying to Neck (1.6M)</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-lrc/CDN_TEXTURE_1.png" alt="LRC Texture">
                 <div class="image-info">
-                    <div class="filename">CDN_TEXTURE_1.png</div>
-                    <div class="slot">Texture — Cream Application</div>
+                    <div class="image-name">CDN_TEXTURE_1.png</div>
+                    <div class="image-slot">Texture — Cream Application (1.7M)</div>
                 </div>
             </div>
             <div class="image-card">
                 <img src="images-lrc/CDN_AD_OVERLAY.png" alt="LRC Ad Overlay">
                 <div class="image-info">
-                    <div class="filename">CDN_AD_OVERLAY.png</div>
-                    <div class="slot">Ad Creative — Text Overlay Space</div>
+                    <div class="image-name">CDN_AD_OVERLAY.png</div>
+                    <div class="image-slot">Ad Creative — Woman + Jar (1.4M) ✅ PRODUCT INCLUDED</div>
                 </div>
             </div>
-        </div>
-
-        <h3>Character Reference (Used for Consistency)</h3>
-        <div class="grid">
-            <div class="image-card">
-                <img src="images-lrc/reference-character-seed.png" alt="LRC Character Seed">
-                <div class="image-info">
-                    <div class="filename">reference-character-seed.png</div>
-                    <div class="slot">Character Seed — Woman 44-48 (Silver Hair)</div>
-                </div>
-            </div>
-        </div>
-
-        <div style="margin-top: 60px; padding: 30px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #C4956A;">
-            <h3 style="margin-top: 0; color: #3D2B1F;">Next Steps</h3>
-            <p style="color: #666;">1. Review all V2 images above</p>
-            <p style="color: #666;">2. Verify mask/jar consistency within each product</p>
-            <p style="color: #666;">3. Check that all three products look visually distinct from each other</p>
-            <p style="color: #666;">4. Flag any remaining issues or approve final set</p>
-            <p style="color: #666; margin-top: 20px;"><strong>Once approved:</strong> Images will be uploaded to Shopify CDN and integrated into pages</p>
         </div>
     </div>
+
+    <div class="next-steps">
+        <h3>📋 Next Steps</h3>
+        <ol>
+            <li><strong>Review all V3 images above</strong> (11 regenerated via Gemini: 5 GRM + 6 LRC)</li>
+            <li><strong>Verify mask/jar consistency</strong> within each product (Rule 34)</li>
+            <li><strong>Check LRC branding</strong> — labels should show "Lift Reset Cream" text (Rule 35)</li>
+            <li><strong>Check LRC ad overlay</strong> — should show woman + jar, not woman only (Rule 36)</li>
+            <li><strong>Flag any remaining issues</strong> or approve final set</li>
+        </ol>
+        <p style="margin-top: 15px;"><strong>Once approved:</strong> Images will be uploaded to Shopify CDN and integrated into live pages</p>
+    </div>
+
 </body>
 </html>
